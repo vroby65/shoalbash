@@ -8,7 +8,20 @@ completion, a `boxfish` prompt, `fzf` search, and keyboard shortcuts.
 
 ## Installation
 
-Clone the repository and run the installer as a regular user.
+To install directly with `curl`, download and run the installer as a regular
+user.
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/vroby65/shoalbash/main/install.sh | bash
+```
+
+For the Italian installer messages, use the `italiano` branch.
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/vroby65/shoalbash/italiano/install.sh | bash
+```
+
+You can also clone the repository and run the installer locally.
 
 ```bash
 git clone https://github.com/vroby65/shoalbash.git

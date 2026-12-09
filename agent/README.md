@@ -18,6 +18,8 @@ Run the smoke test as a regular user with `bash tests/smoke.sh en` for the
 English version or `bash tests/smoke.sh it` for the Italian version. It uses
 a temporary home and stubs for APT, ble.sh, and NVM, then checks fresh
 installation, reinstallation, legacy blocks, and interactive Bash startup.
+The installer also supports direct execution from stdin, as used in the README
+`curl | bash` commands. Derive installed-file paths from `BASH_SOURCE[0]`.
 
 Check Bash and fish syntax and whitespace before committing.
 
