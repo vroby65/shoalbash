@@ -1,4 +1,4 @@
-# Completamento, autosuggerimenti e colori equivalenti a Fish.
+# Fish-style completion, autosuggestions, and colors.
 bleopt complete_auto_complete=1
 bleopt complete_auto_delay=50
 bleopt prompt_eol_mark=''

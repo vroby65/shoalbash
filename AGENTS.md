@@ -1,3 +1,3 @@
 # ShoalBash
 
-Leggi [la guida al progetto](agent/README.md) prima di modificare il repository.
+Read [the project guide](agent/README.md) before changing this repository.

@@ -10,7 +10,7 @@ BACKUP_DIR="$TARGET_BASH_DIR/backups/$(date +%Y%m%d-%H%M%S)"
 TASK_TEMP_DIR=
 
 die() {
-    printf 'Errore: %s\n' "$*" >&2
+    printf 'Error: %s\n' "$*" >&2
     exit 1
 }
 
@@ -21,18 +21,18 @@ cleanup() {
 }
 
 check_platform() {
-    [ "$EUID" -ne 0 ] || die "esegui questo script come utente normale, senza sudo."
-    [ -r /etc/os-release ] || die "/etc/os-release non è disponibile."
+    [ "$EUID" -ne 0 ] || die "run this script as a regular user without sudo."
+    [ -r /etc/os-release ] || die "/etc/os-release is unavailable."
 
     local distro_id distro_like
     distro_id=$(sed -n 's/^ID=//p' /etc/os-release | tr -d '"')
     distro_like=$(sed -n 's/^ID_LIKE=//p' /etc/os-release | tr -d '"')
     case " $distro_id $distro_like " in
         *' debian '*|*' ubuntu '*|*' linuxmint '*) ;;
-        *) die "sono supportati solo Debian, Ubuntu e Linux Mint." ;;
+        *) die "supported distributions are Debian, Ubuntu, and Linux Mint." ;;
     esac
 
-    command -v sudo >/dev/null 2>&1 || die "sudo non è installato."
+    command -v sudo >/dev/null 2>&1 || die "sudo is missing."
 }
 
 install_packages() {
@@ -57,23 +57,23 @@ install_packages() {
         xdg-utils
     )
 
-    printf 'Aggiornamento indice APT...\n'
+    printf 'Updating the APT package index...\n'
     sudo apt-get update
-    printf 'Installazione dipendenze...\n'
+    printf 'Installing dependencies...\n'
     sudo env DEBIAN_FRONTEND=noninteractive apt-get install -y "${packages[@]}"
     local optional_package
     for optional_package in micro tldr; do
         if apt-cache show "$optional_package" >/dev/null 2>&1; then
             sudo env DEBIAN_FRONTEND=noninteractive apt-get install -y "$optional_package"
         else
-            printf '%s non è disponibile nei repository e non verrà installato.\n' "$optional_package"
+            printf 'Skipping %s because it is unavailable in the APT repositories.\n' "$optional_package"
         fi
     done
 }
 
 install_blesh() {
     if [ -s "$TARGET_HOME/.local/share/blesh/ble.sh" ]; then
-        printf 'ble.sh è già installato.\n'
+        printf 'ble.sh is already installed.\n'
         return
     fi
 
@@ -90,13 +90,13 @@ install_nvm() {
     local latest_tag
 
     if [ ! -s "$nvm_dir/nvm.sh" ]; then
-        [ ! -e "$nvm_dir" ] || die "$nvm_dir esiste ma non contiene un'installazione NVM valida."
+        [ ! -e "$nvm_dir" ] || die "$nvm_dir exists without a valid NVM installation."
         git clone https://github.com/nvm-sh/nvm.git "$nvm_dir"
         latest_tag=$(git -C "$nvm_dir" describe --abbrev=0 --tags --match 'v[0-9]*' \
             "$(git -C "$nvm_dir" rev-list --tags --max-count=1)")
         git -C "$nvm_dir" checkout "$latest_tag"
     else
-        printf 'NVM è già installato.\n'
+        printf 'NVM is already installed.\n'
     fi
 
     export NVM_DIR="$nvm_dir"
@@ -175,8 +175,8 @@ report_optional_commands() {
     done
 
     if [ "${#missing[@]}" -gt 0 ]; then
-        printf '\nComandi applicativi opzionali non installati: %s\n' "${missing[*]}"
-        printf "Gli alias restano configurati, ma richiedono l'installazione separata delle rispettive applicazioni.\n"
+        printf '\nMissing optional commands: %s\n' "${missing[*]}"
+        printf 'Install the corresponding applications separately to use their aliases.\n'
     fi
 }
 
@@ -189,9 +189,9 @@ main() {
     install_configuration
     report_optional_commands
 
-    printf '\nInstallazione di ShoalBash completata. Avvia Bash con: exec bash\n'
+    printf '\nShoalBash installation complete. Start Bash with: exec bash\n'
     if [ -d "$BACKUP_DIR" ]; then
-        printf 'Backup dei file sostituiti: %s\n' "$BACKUP_DIR"
+        printf 'Backup of replaced files: %s\n' "$BACKUP_DIR"
     fi
 }
 

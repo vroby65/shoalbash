@@ -1,52 +1,50 @@
 # ShoalBash
 
-L'esperienza interattiva di fish con la sintassi di Bash. ShoalBash configura
-Bash su Debian, Ubuntu e Linux Mint con autosuggerimenti, evidenziazione della
-sintassi, completamento, prompt `boxfish`, ricerca con `fzf` e scorciatoie
-da tastiera.
+The interactive feel of fish with Bash syntax. ShoalBash configures Bash on
+Debian, Ubuntu, and Linux Mint with autosuggestions, syntax highlighting,
+completion, a `boxfish` prompt, `fzf` search, and keyboard shortcuts.
 
-[English version](https://github.com/vroby65/shoalbash/tree/main)
+[Versione italiana](https://github.com/vroby65/shoalbash/tree/italiano)
 
-## Installazione
+## Installation
 
-Clona il branch italiano ed esegui lo script come utente normale.
+Clone the repository and run the installer as a regular user.
 
 ```bash
-git clone --branch italiano https://github.com/vroby65/shoalbash.git
+git clone https://github.com/vroby65/shoalbash.git
 cd shoalbash
 ./install.sh
 exec bash
 ```
 
-Lo script usa `sudo` per installare i pacchetti APT. `exec bash` avvia
-Bash nella sessione corrente. La shell predefinita si gestisce separatamente.
+The script uses `sudo` to install APT packages. `exec bash` starts Bash in
+the current session. Your default shell is managed separately.
 
-Per installarlo su un'altra macchina, puoi trasferire la cartella e avviare
-lo stesso script.
+To install on another machine, copy the folder and run the same installer.
 
 ```bash
-scp -r shoalbash utente@macchina:~/
-ssh -t utente@macchina '~/shoalbash/install.sh'
+scp -r shoalbash user@host:~/
+ssh -t user@host '~/shoalbash/install.sh'
 ```
 
-## Comportamento
+## What the installer does
 
-- Installa le dipendenze APT, `ble.sh`, NVM e la versione LTS di Node.js.
-- Aggiunge blocchi riconoscibili a `~/.bashrc`, `~/.blerc` e `~/.inputrc`.
-- Conserva i file sostituiti sotto `~/.config/bash/backups/`.
-- Può essere eseguito più volte senza duplicare i blocchi gestiti.
-- Riconosce i blocchi creati dalle precedenti installazioni di Bash Fish
-  Portable.
-- Installa le funzioni fish richiamate da Bash con `t`, `git-ac` e `update-zig`.
+- Installs APT dependencies, `ble.sh`, NVM, and the Node.js LTS release.
+- Adds managed blocks to `~/.bashrc`, `~/.blerc`, and `~/.inputrc`.
+- Saves the files it replaces under `~/.config/bash/backups/`.
+- Supports repeat runs without duplicating managed blocks.
+- Recognizes blocks from earlier Bash Fish Portable installations.
+- Installs the fish functions that Bash calls through `t`, `git-ac`, and
+  `update-zig`.
 
-I programmi applicativi richiamati dagli alias, come Ollama, Aider, Kitty,
-OpenCode, `tgpt`, `runpy` e `bfetch`, non vengono installati
-automaticamente. Al termine lo script elenca quelli mancanti.
+Install optional applications such as Ollama, Aider, Kitty, OpenCode, `tgpt`,
+`runpy`, and `bfetch` separately. The installer lists missing commands at
+the end.
 
-`t` usa Ollama per generare codice Python e `runpy` per eseguirlo. `t -y` e
-il suo alias `z` eseguono il codice senza conferma. `git-ac` invia il diff in
-staging a `tgpt` per proporre un messaggio di commit.
+`t` uses Ollama to generate Python code and `runpy` to execute it. `t -y`
+and its alias `z` execute the code without confirmation. `git-ac` sends the
+staged diff to `tgpt` to propose a commit message.
 
-Le procedure di installazione seguono la documentazione ufficiale di
-[ble.sh](https://github.com/akinomyoga/ble.sh) e
+The installer follows the official instructions for
+[ble.sh](https://github.com/akinomyoga/ble.sh) and
 [NVM](https://github.com/nvm-sh/nvm).

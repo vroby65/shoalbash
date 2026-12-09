@@ -1,4 +1,4 @@
-# Caricatore interattivo di ShoalBash.
+# Interactive loader for ShoalBash.
 case $- in
     *i*) ;;
     *) return ;;

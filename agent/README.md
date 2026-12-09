@@ -1,26 +1,25 @@
-# Manutenzione di ShoalBash
+# ShoalBash maintenance
 
-ShoalBash configura Bash interattivo su Debian, Ubuntu e Linux Mint.
-Mantieni lo stesso comportamento nelle due versioni linguistiche.
+ShoalBash configures interactive Bash on Debian, Ubuntu, and Linux Mint.
+Keep the two language versions aligned on behavior.
 
-- `install.sh` installa le dipendenze APT, ble.sh, NVM e Node.js LTS,
-  copia la configurazione e aggiunge blocchi gestiti ai file di avvio.
-- `files/portable-loader.bash` carica Bash completion, ble.sh e la
-  configurazione interattiva. `files/fish-equivalent.bash` definisce il
-  prompt, le impostazioni Bash, gli alias e le scorciatoie. I frammenti
-  `.blerc` e `.inputrc` configurano ble.sh e Readline.
-- `files/fish-functions/` contiene i tre comandi richiamati tramite fish.
-  Lascia disponibile il comando integrato `.` di Bash per caricare gli script.
-- Mantieni compatibili i percorsi installati e i blocchi delle versioni
-  precedenti. Tieni gli alias delle macchine personali e le credenziali
-  fuori dal repository pubblico.
+- `install.sh` installs APT dependencies, ble.sh, NVM, and Node.js LTS, then
+  copies the configuration and adds managed blocks to the user's startup files.
+- `files/portable-loader.bash` loads Bash completion, ble.sh, and the shell
+  configuration for interactive Bash. `files/fish-equivalent.bash` defines the
+  prompt, Bash settings, aliases, and key handlers. The `.blerc` and
+  `.inputrc` snippets configure ble.sh and Readline.
+- `files/fish-functions/` contains the three commands invoked through fish.
+  Leave the Bash `.` builtin available for sourcing scripts.
+- Keep installed paths and legacy managed blocks compatible with upgrades.
+  Keep machine-specific aliases and credentials out of the public tree.
 
-Esegui il test da utente normale con `bash tests/smoke.sh it` per l'italiano
-o `bash tests/smoke.sh en` per l'inglese. Usa una home temporanea e simula
-APT, ble.sh e NVM per verificare la prima installazione, la reinstallazione,
-i blocchi della versione precedente e l'avvio di Bash interattivo.
+Run the smoke test as a regular user with `bash tests/smoke.sh en` for the
+English version or `bash tests/smoke.sh it` for the Italian version. It uses
+a temporary home and stubs for APT, ble.sh, and NVM, then checks fresh
+installation, reinstallation, legacy blocks, and interactive Bash startup.
 
-Controlla la sintassi Bash e fish e gli spazi prima del commit.
+Check Bash and fish syntax and whitespace before committing.
 
 ```bash
 set -e
@@ -31,5 +30,5 @@ for file in files/fish-functions/*.fish; do fish --no-config -n "$file"; done
 git diff --check
 ```
 
-Aggiorna il README e questa guida quando cambiano l'installazione, le
-piattaforme supportate, i percorsi gestiti o i comandi di verifica.
+Update the README and this guide when installation, supported platforms,
+managed paths, or verification commands change.

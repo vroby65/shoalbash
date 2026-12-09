@@ -1,4 +1,4 @@
-# Equivalenti Bash delle personalizzazioni attive in Fish.
+# Fish-inspired settings for Bash.
 
 unset -f n handle_control_c __roby_git_prompt __roby_set_prompt 2>/dev/null
 
@@ -51,7 +51,7 @@ HISTCONTROL=ignoreboth:erasedups
 HISTSIZE=10000
 HISTFILESIZE=20000
 
-# In Fish Ctrl-C conserva il comportamento standard.
+# Preserve the usual Ctrl-C behavior.
 trap - SIGINT
 
 alias df='df -h'
@@ -88,7 +88,7 @@ whatsie() {
 
 save_alias() {
     if [ "$#" -ne 2 ]; then
-        echo "Uso: save_alias nome 'comando'"
+        echo "Usage: save_alias name 'command'"
         return 1
     fi
 
@@ -97,11 +97,11 @@ save_alias() {
     local temporary_file alias_line
 
     if [[ ! $name =~ ^[[:alpha:]_][[:alnum:]_.-]*$ ]]; then
-        echo "Nome alias non valido."
+        echo "Invalid alias name."
         return 1
     fi
     if [ -z "$command_text" ]; then
-        echo "Comando alias non valido."
+        echo "Invalid alias command."
         return 1
     fi
 
@@ -111,7 +111,7 @@ save_alias() {
     printf '%s\n' "$alias_line" >> "$temporary_file"
     mv "$temporary_file" "$config_file"
     eval "$alias_line"
-    echo "Alias $name salvato e attivato."
+    echo "Saved and activated alias $name."
 }
 
 config.edit() {
@@ -246,7 +246,7 @@ __boxfish_pwd() {
         printf '~'
         return
     elif [[ $PWD == "$HOME/"* ]]; then
-        # shellcheck disable=SC2088 # Tilde visuale del prompt, non espansione.
+        # shellcheck disable=SC2088 # Display a literal tilde in the prompt.
         prefix='~/'
         rest=${PWD#"$HOME/"}
     else
@@ -354,7 +354,7 @@ __boxfish_fzf_open() {
         opener=open
         "$opener" "${selected[@]}"
     else
-        echo "Nessun comando disponibile per aprire i file."
+        echo "No file opener is available."
         return 1
     fi
     READLINE_LINE=''
